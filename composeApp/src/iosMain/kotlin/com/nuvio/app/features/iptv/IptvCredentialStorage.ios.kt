@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+
 package com.nuvio.app.features.iptv
 
 import kotlinx.cinterop.CFTypeRefVar
@@ -7,7 +9,7 @@ import kotlinx.cinterop.ptr
 import kotlinx.cinterop.readBytes
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.addressOf
-import platform.CoreFoundation.CFDictionary
+import platform.CoreFoundation.CFDictionaryRef
 import platform.Foundation.NSData
 import platform.Security.SecItemAdd
 import platform.Security.SecItemCopyMatching
@@ -25,7 +27,7 @@ import platform.Security.kSecMatchLimitOne
 import platform.Security.kSecReturnData
 import platform.Security.kSecValueData
 
-actual object IptvCredentialStorage {
+internal actual object IptvCredentialStorage {
 
     private const val SERVICE = "com.nuvio.noir.iptv.credentials"
 
@@ -44,7 +46,7 @@ actual object IptvCredentialStorage {
             val result = alloc<CFTypeRefVar>()
 
             val status = SecItemCopyMatching(
-                query as CFDictionary,
+                query as CFDictionaryRef,
                 result.ptr,
             )
 
@@ -99,7 +101,7 @@ actual object IptvCredentialStorage {
         )
 
         val status = SecItemAdd(
-            query as CFDictionary,
+            query as CFDictionaryRef,
             null,
         )
 
@@ -118,7 +120,7 @@ actual object IptvCredentialStorage {
         )
 
         val status = SecItemDelete(
-            query as CFDictionary,
+            query as CFDictionaryRef,
         )
 
         check(
